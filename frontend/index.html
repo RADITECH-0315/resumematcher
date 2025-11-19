@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Resume Matcher</title>
+  <!-- keep your versioned css -->
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <div class="brand">
+        <span class="logo-spark"></span>
+        <span class="brand-word">AI Resume Matcher</span>
+        <span class="badge">Prototype</span>
+      </div>
+      <nav class="nav">
+        <a class="nav-link" href="http://127.0.0.1:8011/docs" target="_blank">API Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page wrap">
+    <div class="layout">
+      <!-- Resume card -->
+      <section class="card card-fx">
+        <h2 class="card-title"><span class="title-dot"></span>Resume</h2>
+
+        <label class="field">
+          <span class="label">Upload (PDF / DOCX / TXT)</span>
+          <input id="resumeFile" class="input" type="file" accept=".pdf,.docx,.txt" />
+          <small class="hint">If you upload a file, the textarea below is ignored for matching.</small>
+        </label>
+
+        <label class="field">
+          <span class="label">Or paste resume text</span>
+          <textarea id="resumeText" rows="10" placeholder="Paste your resume text here"></textarea>
+        </label>
+      </section>
+
+      <!-- Job Description card -->
+      <section class="card card-fx">
+        <h2 class="card-title"><span class="title-dot"></span>Job Description</h2>
+
+        <label class="field">
+          <span class="label">Upload (PDF / DOCX / TXT)</span>
+          <input id="jobFile" class="input" type="file" accept=".pdf,.docx,.txt" />
+          <small class="hint">If you upload a file, the textarea below is ignored for matching.</small>
+        </label>
+
+        <label class="field">
+          <span class="label">Or paste job description</span>
+          <textarea id="jobText" rows="10" placeholder="Paste the job description here"></textarea>
+        </label>
+      </section>
+    </div>
+
+    <!-- Cover letter details -->
+    <section class="card card-fx" style="margin-top:1rem">
+      <h2 class="card-title"><span class="title-dot"></span>Cover Letter Details</h2>
+      <div class="triplet">
+        <input id="name" class="input" placeholder="Your Name (for cover letter)" />
+        <input id="role" class="input" placeholder="Role (e.g., AI Engineer)" />
+        <input id="company" class="input" placeholder="Company (e.g., RADI TECH Client)" />
+      </div>
+
+      <div class="actions">
+        <button id="btnMatch" class="btn btn-primary"><span class="btn-glow"></span><span>Match Score</span></button>
+        <button id="btnCover" class="btn btn-ghost"><span class="btn-glow"></span><span>Generate Cover Letter</span></button>
+        <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="card card-fx" style="margin-top:1rem">
+      <div class="tabs">
+        <button class="tab active" data-target="tab-match">Match</button>
+        <button class="tab" data-target="tab-letter">Cover Letter</button>
+        <span class="tab-underline"></span>
+      </div>
+
+      <div id="tab-match" class="tab-panel active">
+        <pre id="out" class="output" aria-live="polite"></pre>
+      </div>
+
+      <!-- UPDATED COVER LETTER PANEL -->
+      <div id="tab-letter" class="tab-panel">
+        <div class="letter-toolbar">
+          <label class="tone">
+            Tone
+            <select id="tone">
+              <option value="formal" selected>Formal</option>
+              <option value="friendly">Friendly</option>
+              <option value="confident">Confident</option>
+            </select>
+          </label>
+
+          <div class="spacer"></div>
+
+          <button id="btnCopy" class="ghost">Copy</button>
+          <button id="btnDoc" class="ghost">Download .doc</button>
+          <button id="btnPdf" class="accent">Download PDF</button>
+        </div>
+
+        <pre id="letter" class="output" aria-live="polite">(your cover letter will appear here)</pre>
+
+        <!-- Hidden iframe for clean print-to-PDF -->
+        <iframe id="printFrame" class="hidden" title="print"></iframe>
+      </div>
+      <!-- /UPDATED COVER LETTER PANEL -->
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2025 • Built for demos</span>
+      <span class="tiny">Made with <span class="heart">♥</span></span>
+    </div>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

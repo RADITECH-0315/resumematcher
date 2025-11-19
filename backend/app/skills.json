@@ -1,0 +1,24 @@
+[
+  "React", "React.js", "ReactJS",
+  "Node.js", "NodeJS", "Node JS",
+  "Tailwind CSS", "TypeScript", "JavaScript", "HTML", "CSS",
+  "Next.js", "Vite", "Redux", "Zustand",
+
+  "Python", "FastAPI", "Flask", "Django",
+  "NLP", "Natural Language Processing",
+  "spaCy", "Spacy",
+  "Transformers", "Transformer", "Hugging Face", "HuggingFace", "Sentence Transformers", "Sentence-Transformers",
+
+  "Scikit-learn", "Sklearn", "Pandas", "NumPy",
+  "SQL", "MySQL", "PostgreSQL", "MongoDB",
+
+  "Docker", "AWS", "Amazon Web Services", "Kubernetes",
+  "Git", "CI/CD", "Continuous Integration", "Continuous Deployment",
+
+  "GraphQL", "REST", "gRPC",
+
+  "LLM", "LLMs", "Large Language Models", "OpenAI API", "LangChain",
+
+  "Data Visualization", "Matplotlib", "Seaborn", "Recharts", "Chart.js",
+  "Testing", "PyTest", "Jest"
+]
